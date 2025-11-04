@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decimal Numbers - English & Arabic</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #013220; /* hijau tua */
+      color: white;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+    header img {
+      max-width: 120px;
+    }
+    h1 {
+      text-align: center;
+      margin: 10px 0;
+    }
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 80%;
+      background: rgba(0,0,0,0.4);
+    }
+    th, td {
+      border: 1px solid white;
+      padding: 10px;
+      text-align: center;
+    }
+    .btn-container {
+      text-align: center;
+      margin: 20px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background: #28a745;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #218838;
+    }
+
+    /* Efek bintang jatuh */
+    .star {
+      position: fixed;
+      top: -10px;
+      width: 2px;
+      height: 20px;
+      background: white;
+      opacity: 0.8;
+      animation: fall linear;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+
+    .logo-glow {
+      width: 200px;
+      filter: drop-shadow(0 0 10px #ccff33)
+              drop-shadow(0 0 20px #ccff33)
+              drop-shadow(0 0 30px #99ff66);
+      transition: 0.3s ease-in-out;
+    }
+
+    thead tr th {
+      padding: 10px;
+      background-color: #08fa45; /* hijau terang */
+      color: rgb(13, 9, 247);
+      border: 1px solid #fff;
+      font-weight: bold;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transition: 0.3s;
+    }
+
+    @media (max-width: 600px) {
+      table {
+        width: 100%;
+        font-size: 14px;
+      }
+      th, td {
+        padding: 6px;
+      }
+    }
+
+    /* Tombol musik */
+    #musicControl {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #28a745;
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      transition: background 0.3s;
+      z-index: 1000;
+    }
+    #musicControl:hover {
+      background: #1e7e34;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="LOGO SDIT 2023.png" alt="Logo SDIT Tihamah" class="logo-glow">
+    <h1>Decimal Numbers - English & Arabic</h1>
+  </header>
+
+  <table id="decimalTable">
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Decimal</th>
+        <th>English</th>
+        <th>Arabic</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>0.1</td><td>Zero point one</td><td>صِفْرٌ فَاصِلَةٌ وَاحِدٌ</td></tr>
+      <tr><td>2</td><td>0.5</td><td>Zero point five</td><td>صِفْرٌ فَاصِلَةٌ خَمْسَةٌ</td></tr>
+      <tr><td>3</td><td>1.2</td><td>One point two</td><td>وَاحِدٌ فَاصِلَةٌ اِثْنَانِ</td></tr>
+      <tr><td>4</td><td>2.5</td><td>Two point five</td><td>اِثْنَانِ فَاصِلَةٌ خَمْسَةٌ</td></tr>
+      <tr><td>5</td><td>3.75</td><td>Three point seven five</td><td>ثَلَاثَةٌ فَاصِلَةٌ سَبْعَةٌ خَمْسَةٌ</td></tr>
+      <tr><td>6</td><td>10.0</td><td>Ten point zero</td><td>عَشَرَةٌ فَاصِلَةٌ صِفْرٌ</td></tr>
+      <tr><td>7</td><td>12.34</td><td>Twelve point three four</td><td>اِثْنَا عَشَرَ فَاصِلَةٌ ثَلَاثَةٌ أَرْبَعَةٌ</td></tr>
+      <tr><td>8</td><td>25.6</td><td>Twenty five point six</td><td>خَمْسَةٌ وَعِشْرُونَ فَاصِلَةٌ سِتَّةٌ</td></tr>
+      <tr><td>9</td><td>50.75</td><td>Fifty point seven five</td><td>خَمْسُونَ فَاصِلَةٌ سَبْعَةٌ خَمْسَةٌ</td></tr>
+      <tr><td>10</td><td>99.99</td><td>Ninety nine point nine nine</td><td>تِسْعَةٌ وَتِسْعُونَ فَاصِلَةٌ تِسْعَةٌ تِسْعَةٌ</td></tr>
+    </tbody>
+  </table>
+
+  <div class="btn-container">
+    <button onclick="downloadExcel()">Download Excel</button>
+    <button onclick="printPDF()">Print PDF</button>
+  </div>
+
+  <!-- 🎵 Elemen audio -->
+  <audio id="backsound" loop>
+    <source src="1. MARS TIHAMAH.mp3" type="audio/mpeg">
+    Browser kamu tidak mendukung elemen audio.
+  </audio>
+
+  <!-- Tombol kontrol musik -->
+  <button id="musicControl">▶️ Play Music</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    // Fungsi download Excel
+    function downloadExcel() {
+      let table = document.getElementById("decimalTable");
+      let wb = XLSX.utils.table_to_book(table, {sheet:"Decimal Numbers"});
+      XLSX.writeFile(wb, "decimal_numbers.xlsx");
+    }
+
+    // Fungsi print PDF
+    function printPDF() {
+      let table = document.getElementById("decimalTable").outerHTML;
+      let printWindow = window.open("", "_blank");
+      printWindow.document.write(`
+        <html>
+        <head>
+          <title>Decimal Numbers - English & Arabic</title>
+          <style>
+            body { font-family: Arial, sans-serif; margin: 20px; }
+            h2 { text-align: center; }
+            table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+            th, td { border: 1px solid #333; padding: 8px; text-align: center; }
+            th { background-color: #008000; color: white; }
+            td:nth-child(4) { font-family: "Arial", "Amiri", serif; direction: rtl; }
+
+            .watermark {
+              position: fixed;
+              top: 40%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              opacity: 0.15;
+              z-index: -1;
+              width: 300px;
+            }
+          </style>
+        </head>
+        <body>
+          <h2>Decimal Numbers - English & Arabic</h2>
+          <img src="LOGO SDIT 2023.png" class="watermark" />
+          ${table}
+          <script>window.onload = function() { window.print(); }<\/script>
+        </body>
+        </html>
+      `);
+      printWindow.document.close();
+    }
+
+    // Efek bintang jatuh
+    function createStar() {
+      const star = document.createElement("div");
+      star.className = "star";
+      star.style.left = Math.random() * window.innerWidth + "px";
+      star.style.animationDuration = (Math.random() * 2 + 2) + "s";
+      document.body.appendChild(star);
+      setTimeout(() => star.remove(), 3000);
+    }
+    setInterval(createStar, 400);
+
+    // 🎵 Kontrol musik
+    const backsound = document.getElementById("backsound");
+    const btnMusic = document.getElementById("musicControl");
+    let isPlaying = false;
+
+    btnMusic.addEventListener("click", () => {
+      if (isPlaying) {
+        backsound.pause();
+        btnMusic.textContent = "▶️ Play Music";
+        isPlaying = false;
+      } else {
+        backsound.play();
+        btnMusic.textContent = "⏸️ Pause Music";
+        isPlaying = true;
+      }
+    });
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+</body>
+</html>
